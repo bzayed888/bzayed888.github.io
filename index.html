@@ -346,7 +346,7 @@ footer .wrap{padding-block:24px;color:var(--muted);font-size:13px;border-top:1px
         <h3>Canadian inflation, 2015 to 2026</h3>
         <p>A three-person business intelligence assessment of Tableau Public and Looker Studio, using 32,376 Statistics Canada CPI records over 142 months. Prices rose 37.1% and inflation peaked at 6.8% in 2022. I built visuals in both tools and wrote the executive summary and the national and annual inflation findings.</p>
         <ul class="tags"><li>Tableau</li><li>Looker Studio</li><li>Statistics Canada data</li><li>Data analysis</li></ul>
-        <div class="links"><a href="Canadian-Inflation-Presentation.pdf" target="_blank" rel="noopener">View the presentation slides ↗</a></div>
+        <div class="links"><button class="link-btn" type="button" id="open-inflation">Read case study →</button></div>
       </div>
     </article>
 
@@ -453,6 +453,58 @@ footer .wrap{padding-block:24px;color:var(--muted);font-size:13px;border-top:1px
 <dialog class="lightbox" id="cert-view" aria-label="Certificate">
   <button class="lb-close" type="button" id="cert-close" aria-label="Close">✕</button>
   <img id="cert-full" alt="">
+</dialog>
+<dialog class="viewer case" id="inflation" aria-labelledby="inflation-title">
+  <div class="v-head">
+    <div class="v-titles"><span class="label">Case study · BUSI 4504U Advanced Business Intelligence</span><h3 id="inflation-title">Canadian inflation, 2015 to 2026: Tableau Public vs Looker Studio</h3></div>
+    <button class="btn small" type="button" id="inflation-close">Close ✕</button>
+  </div>
+  <div class="case-body">
+    <dl class="case-facts">
+      <div><dt>My role</dt><dd>Analyst, report author</dd></div>
+      <div><dt>Team</dt><dd>3 students</dd></div>
+      <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+      <div><dt>Course</dt><dd>BUSI 4504U</dd></div>
+    </dl>
+
+    <h4>The question</h4>
+    <p>How much did prices rise in Canada between 2015 and 2026, and what drove it? We also had to assess two business intelligence tools, Tableau Public and Looker Studio, by building the same analysis in both.</p>
+
+    <h4>The data</h4>
+    <ul class="points">
+      <li>Statistics Canada table 18-10-0004-01, the monthly Consumer Price Index (2002 = 100, not seasonally adjusted).</li>
+      <li>32,376 rows and 15 variables, covering 30 locations (Canada, its 10 provinces and some cities), 15 product categories and 142 months from January 2015 to October 2026, with no missing values.</li>
+      <li>I calculated yearly inflation by comparing each month's CPI with the same month a year earlier.</li>
+    </ul>
+
+    <h4>What we built</h4>
+    <ul class="points">
+      <li>Tableau Public: a line chart, heatmap, bar chart and filled map, combined into one interactive dashboard.</li>
+      <li>Looker Studio: a pie chart, treemap and scatter plot, built from an uploaded CSV.</li>
+    </ul>
+
+    <h4>What the data showed</h4>
+    <ol class="case-steps">
+      <li><strong>Prices rose 37.1%.</strong> The all-items CPI went from 124.3 to 170.4, so something that cost $100 in January 2015 costs about $137 in October 2026.</li>
+      <li><strong>Inflation peaked in 2022.</strong> Yearly inflation stayed near the Bank of Canada's 2% target from 2016 to 2020, then reached 6.8% in 2022, with a monthly high of 8.1% in June 2022. The low was -0.4% in May 2020, during the lockdowns.</li>
+      <li><strong>Energy and transport led the increase.</strong> Petrol rose about 99%, energy 62% and transport 52%. Food rose 45% and shelter 44%, while clothing and footwear rose only 7%.</li>
+      <li><strong>Provinces differed.</strong> Alberta had the highest CPI and British Columbia the lowest.</li>
+    </ol>
+
+    <h4>Which tool is better?</h4>
+    <ul class="points">
+      <li>Tableau Public was stronger for analysis. It handled all 32,376 rows and made the heatmap and map quickly, but it has a learning curve and published workbooks are public.</li>
+      <li>Looker Studio was easier to share. It is free, runs in the browser and auto-saves, but it needed more setup for the CSV and has fewer formatting options.</li>
+      <li>Our recommendation: explore in Tableau, then share the results in Looker Studio.</li>
+    </ul>
+
+    <h4>My part</h4>
+    <ul class="points">
+      <li>Wrote the introduction and executive summary.</li>
+      <li>Wrote the national CPI findings and the annual inflation findings.</li>
+      <li>Built visuals in Tableau Public and Looker Studio.</li>
+    </ul>
+  </div>
 </dialog>
 <dialog class="viewer case" id="case" aria-labelledby="case-title">
   <div class="v-head">
@@ -595,6 +647,13 @@ document.getElementById('mail-form').addEventListener('submit', function(e){
   document.getElementById('open-case').addEventListener('click',function(){ if(d.showModal) d.showModal(); else d.setAttribute('open',''); });
   function close(){ if(d.close) d.close(); else d.removeAttribute('open'); }
   document.getElementById('case-close').addEventListener('click',close);
+  d.addEventListener('click',function(e){ if(e.target===d) close(); });
+})();
+(function(){
+  var d=document.getElementById('inflation');
+  document.getElementById('open-inflation').addEventListener('click',function(){ if(d.showModal) d.showModal(); else d.setAttribute('open',''); });
+  function close(){ if(d.close) d.close(); else d.removeAttribute('open'); }
+  document.getElementById('inflation-close').addEventListener('click',close);
   d.addEventListener('click',function(e){ if(e.target===d) close(); });
 })();
 (function(){
